@@ -3,7 +3,7 @@
 **Stops card numbers, resident registration numbers, phone numbers and API keys from being pasted into
 ChatGPT, Claude, Gemini and more than 60 other AI services. Open source, and it runs entirely in your browser.**
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kidphjodkengcdmmpfdagohlnimmfmhb?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
 ![A message with a phone number gets a warning; a message with a card number is not sent](docs/images/demo.gif)
