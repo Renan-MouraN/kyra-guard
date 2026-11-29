@@ -1,12 +1,26 @@
 # KYRA AI Guardrail Free
 
-A Chrome/Edge (Manifest V3) extension that keeps sensitive data out of AI services, with
-**every setting kept in the browser**. What you type is checked on your machine and then
-dropped; what you send never leaves the browser. Out of the box the extension makes no
-network request at all. An organisation that wants one set of settings for everyone, and to see
-which browsers are covered, can run the small management server in `server/`. A connected
-browser downloads its settings from that server and checks in with its name, versions and daily
-counts; it never reports a site, a rule, a file name or anything typed.
+**Stops card numbers, resident registration numbers, phone numbers and API keys from being pasted into
+ChatGPT, Claude, Gemini and more than 60 other AI services. Open source, and it runs entirely in your browser.**
+
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kidphjodkengcdmmpfdagohlnimmfmhb?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
+
+![A message with a phone number gets a warning; a message with a card number is not sent](docs/images/demo.gif)
+
+*Recorded on a stand-in chat page; the numbers are made up.*
+
+**Why you can trust it**
+
+- **Nothing leaves the browser.** What you type is checked on your machine and then dropped.
+  Out of the box the extension makes no network request at all.
+- **You can read every line.** No build step, no minified code, no dependencies: the folder you
+  install is the source in `extension/`.
+- **No account, no telemetry.** The optional management server in `server/` is one you run
+  yourself; a connected browser sends it versions and daily counts, never a site, a rule, a file
+  name or anything typed.
+
+## What it does
 
 - **AI services**: 65 known services (ChatGPT, Claude, Gemini, Copilot, DeepSeek and others,
   and Korean ones such as CLOVA X, Wrtn, A., Kanana, Upstage and Papago).
@@ -27,7 +41,12 @@ counts; it never reports a site, a rule, a file name or anything typed.
 
 ## Install
 
-There is no build step.
+**From the store:** install from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/kyra-ai-guardrail-free/kidphjodkengcdmmpfdagohlnimmfmhb).
+Microsoft Edge installs it from the same page after **Allow extensions from other stores**.
+The settings page opens after install.
+
+**From the source** (there is no build step):
 
 1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 2. Choose **Load unpacked** and pick the `extension/` folder.
@@ -212,6 +231,7 @@ npm test                              # unit tests (Node 20 or later, no depende
 npm run server                        # the management server on http://127.0.0.1:8787/
 python test/e2e_playwright.py [dir]   # a real browser; needs Python and Playwright's Chromium
 python scripts/guide_screenshots.py   # remakes the images of the user guide in docs/
+python scripts/demo_gif.py            # remakes docs/images/demo.gif (also needs ffmpeg)
 ```
 
 ```
@@ -229,6 +249,14 @@ extension/
 
 `store/` holds the store listing text, the privacy policy and the listing images
 (`python scripts/store_screenshots.py` regenerates the images).
+
+## Contributing
+
+Questions and ideas go to [Discussions](https://github.com/fankh/kyra-guard/discussions); bugs and
+small changes to [Issues](https://github.com/fankh/kyra-guard/issues). Issues labelled
+[good first issue](https://github.com/fankh/kyra-guard/labels/good%20first%20issue) are a good
+place to start. Run `npm test` before sending a pull request. Security problems go through
+[SECURITY.md](SECURITY.md), not a public issue.
 
 ## Licence
 
